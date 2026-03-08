@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Dia das Mulheres ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+    background: linear-gradient(135deg,#ff7eb3,#ff758c);
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    max-width:500px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    z-index:2;
+}
+
+h1{
+    color:#e91e63;
+}
+
+button{
+    background:#e91e63;
+    border:none;
+    padding:12px 20px;
+    color:white;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#c2185b;
+}
+
+/* Corações */
+
+.heart{
+    position:absolute;
+    color:#ff2e63;
+    animation: subir 6s linear infinite;
+    font-size:20px;
+}
+
+@keyframes subir{
+    0%{
+        transform: translateY(100vh);
+        opacity:1;
+    }
+    100%{
+        transform: translateY(-10vh);
+        opacity:0;
+    }
+}
+
+</style>
+
+<script>
+
+function mostrarMensagem(){
+    document.getElementById("mensagem").innerHTML =
+    "Feliz Dia das Mulheres! 💐<br><br>Eu te amo muito muito muito mesmo momoxinha, e eu sou muito feliz por ter você na minha vida, jujubaluba ❤️. Quero viver todos os dias da minha vida ao seu lado, na alegria, na tristeza e na doença😚. Quero construir uma família linda ao lado da mulher que a senhorita é🥰";
+}
+
+/* criar corações */
+
+function criarCoracao(){
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000)
+
+}
+
+setInterval(criarCoracao,300);
+
+</script>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Para Minha Namorada maravilhosa, Julliana 💖</h1>
+
+<p>
+Hoje, dia 8 de março, dia internacional das mulheres, quero parabenizar você por ser essa filha, namorada, futura mãe, neta e principalmente MULHER INCRÍVEL, amorosa e linda que você é. E que faz todos os dias serem especiais💕🥰.
+</p>
+
+<button onclick="mostrarMensagem()">
+Abrir mensagem 💌
+</button>
+
+<p id="mensagem"></p>
+
+</div>
+
+</body>
+
+</html>
